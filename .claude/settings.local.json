@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:jainam18.github.io)",
+      "Bash(touch .nojekyll)",
+      "Bash(printf '%s\\\\n' 'node_modules/' '.DS_Store' '*.log')",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

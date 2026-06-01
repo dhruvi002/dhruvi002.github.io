@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Actor-Critic, From Scratch — Dhruvi Shah</title>
+  <meta name="description" content="An intuition-first breakdown of Soft Actor-Critic (SAC): maximum-entropy RL, the soft value functions, and automatic temperature tuning." />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+
+  <article class="post">
+    <a href="../index.html#articles" class="post-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All breakdowns
+    </a>
+
+    <div class="post-meta">
+      <span class="topic">Reinforcement Learning</span>
+      <span>·</span>
+      <span>14 min read</span>
+      <span>·</span>
+      <span>Paper breakdown</span>
+    </div>
+
+    <h1>Soft Actor-Critic, From Scratch</h1>
+    <p class="standfirst">
+      SAC is the algorithm I reached for when I built a trading agent that beat an equal-weight baseline by 24% on Sharpe. Here's the version of the paper I wish I'd read first — intuition before machinery, every symbol earned.
+    </p>
+
+    <p style="font-size:0.9rem;color:var(--text-faint);">
+      Based on Haarnoja et al., <em>"Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor"</em> (2018) and its automatic-temperature follow-up.
+    </p>
+
+    <hr />
+
+    <h2>1. The problem SAC is solving</h2>
+    <p>
+      Most policy-gradient methods are <strong>brittle and sample-hungry</strong>. On-policy algorithms like PPO throw away every transition after a single update, so they need millions of environment steps. Off-policy methods reuse data but tend to be unstable — small changes in the value estimate can swing the policy wildly.
+    </p>
+    <p>
+      SAC wants three things at once: <strong>sample efficiency</strong> (reuse a replay buffer), <strong>stability</strong> (no catastrophic policy collapse), and <strong>exploration that doesn't have to be hand-tuned</strong>. The trick that buys all three is a single idea: don't just maximize reward — maximize reward <em>plus</em> entropy.
+    </p>
+
+    <h2>2. Maximum-entropy RL in one equation</h2>
+    <p>
+      Standard RL maximizes expected return. The maximum-entropy objective adds a bonus for keeping the policy <span class="post-q">random</span>:
+    </p>
+    <div class="eq-wrap">
+      $$ J(\pi) = \sum_{t} \mathbb{E}_{(s_t, a_t) \sim \rho_\pi}\Big[\, r(s_t, a_t) + \alpha\, \mathcal{H}\big(\pi(\cdot \mid s_t)\big) \Big] $$
+    </div>
+    <p>
+      That second term, the entropy <span class="inline-math">\mathcal{H}(\pi(\cdot\mid s_t)) = -\mathbb{E}_{a\sim\pi}[\log \pi(a\mid s_t)]</span>, rewards the agent for spreading probability mass across actions. The <strong>temperature</strong> <span class="inline-math">\alpha</span> sets the exchange rate between reward and randomness.
+    </p>
+
+    <div class="callout">
+      <div class="label">Why entropy?</div>
+      <p>An agent that commits early to one strategy can get stuck. By paying it to stay uncertain, you keep exploration alive <em>throughout</em> training, not just via an injected noise schedule. As <span class="inline-math">\alpha \to 0</span>, you recover ordinary RL.</p>
+    </div>
+
+    <h2>3. Soft value functions</h2>
+    <p>
+      Once entropy is baked into the objective, the value functions change shape. The <strong>soft Q-function</strong> and <strong>soft value function</strong> are tied together by:
+    </p>
+    <div class="eq-wrap">
+      $$ V(s_t) = \mathbb{E}_{a_t \sim \pi}\big[\, Q(s_t, a_t) - \alpha \log \pi(a_t \mid s_t) \,\big] $$
+    </div>
+    <p>
+      Read it plainly: the value of a state is the expected Q-value of the actions you'd take there, <em>minus</em> a penalty for how confidently you took them. The soft Q-function then satisfies a Bellman backup that uses this soft <span class="inline-math">V</span>:
+    </p>
+    <div class="eq-wrap">
+      $$ Q(s_t, a_t) = r(s_t, a_t) + \gamma\, \mathbb{E}_{s_{t+1}}\big[\, V(s_{t+1}) \,\big] $$
+    </div>
+
+    <h2>4. The three networks</h2>
+    <p>
+      SAC trains a critic and an actor, with a couple of stabilizing tricks borrowed from TD3:
+    </p>
+    <ul class="post-list">
+      <li><strong>Twin Q-networks</strong> <span class="inline-math">Q_{\theta_1}, Q_{\theta_2}</span>. Taking the minimum of the two when computing targets curbs the overestimation bias that plagues Q-learning.</li>
+      <li><strong>Target networks</strong> — slowly-updated copies <span class="inline-math">\bar\theta</span> via Polyak averaging, so the regression target doesn't chase a moving goalpost.</li>
+      <li><strong>A stochastic actor</strong> <span class="inline-math">\pi_\phi</span> that outputs a squashed Gaussian — a Gaussian passed through <span class="inline-math">\tanh</span> to keep actions bounded.</li>
+    </ul>
+
+    <h3>Critic loss</h3>
+    <p>Each Q-network regresses toward the soft Bellman target:</p>
+    <div class="eq-wrap">
+      $$ J_Q(\theta_i) = \mathbb{E}_{(s,a,r,s')\sim \mathcal{D}}\Big[\tfrac{1}{2}\big(Q_{\theta_i}(s,a) - y\big)^2\Big] $$
+    </div>
+    <div class="eq-wrap">
+      $$ y = r + \gamma\Big(\min_{j=1,2} Q_{\bar\theta_j}(s', a') - \alpha \log \pi_\phi(a' \mid s')\Big), \quad a' \sim \pi_\phi(\cdot\mid s') $$
+    </div>
+
+    <h3>Actor loss</h3>
+    <p>
+      The policy is updated to put mass on high-value, high-entropy actions. Using the <strong>reparameterization trick</strong> — writing <span class="inline-math">a = f_\phi(\epsilon; s)</span> with <span class="inline-math">\epsilon</span> sampled from a fixed noise distribution — keeps the gradient low-variance:
+    </p>
+    <div class="eq-wrap">
+      $$ J_\pi(\phi) = \mathbb{E}_{s\sim\mathcal{D},\,\epsilon}\Big[\, \alpha \log \pi_\phi\big(f_\phi(\epsilon;s)\mid s\big) - \min_{j=1,2} Q_{\theta_j}\big(s, f_\phi(\epsilon;s)\big) \Big] $$
+    </div>
+
+    <h2>5. Automatic temperature tuning</h2>
+    <p>
+      The original SAC left <span class="inline-math">\alpha</span> as a hyperparameter — and it's a painful one, because the "right" amount of exploration changes as the agent learns. The follow-up paper made it <strong>learnable</strong> by framing it as a constrained problem: maximize return subject to the policy's entropy staying above a target <span class="inline-math">\bar{\mathcal{H}}</span> (typically <span class="inline-math">-\dim(\mathcal{A})</span>). Solving the dual gives a clean loss for <span class="inline-math">\alpha</span>:
+    </p>
+    <div class="eq-wrap">
+      $$ J(\alpha) = \mathbb{E}_{a_t\sim\pi}\big[\, -\alpha\,\big(\log \pi(a_t\mid s_t) + \bar{\mathcal{H}}\big) \,\big] $$
+    </div>
+    <p>
+      Intuitively: if the policy is <em>more</em> deterministic than the target, <span class="inline-math">\alpha</span> grows to push exploration back up; if it's too random, <span class="inline-math">\alpha</span> shrinks. You set a target entropy once and stop babysitting it — which, in my portfolio-optimization project, was the difference between a finicky agent and one I could trust across asset regimes.
+    </p>
+
+    <h2>6. The full loop</h2>
+    <pre><code>initialize  Q-θ1, Q-θ2, policy π-φ, targets, replay buffer D
+for each environment step:
+    a ~ π-φ(·|s);  observe r, s'
+    store (s, a, r, s') in D
+    for each gradient step:
+        sample minibatch from D
+        update Q-θ1, Q-θ2   (minimize critic loss J_Q)
+        update π-φ          (minimize actor loss J_π)
+        update α            (minimize temperature loss J_α)
+        soft-update targets:  θ̄ ← τθ + (1−τ)θ̄</code></pre>
+
+    <h2>7. Why it works in practice</h2>
+    <ul class="post-list">
+      <li><strong>Off-policy + stable.</strong> The replay buffer gives sample efficiency; the twin critics and soft targets give stability that DDPG never had.</li>
+      <li><strong>Exploration is automatic.</strong> No epsilon schedules, no Ornstein-Uhlenbeck noise — randomness is a first-class citizen of the objective.</li>
+      <li><strong>It's forgiving.</strong> Across my own runs, SAC was far less sensitive to seed and learning rate than PPO on the same continuous-control task.</li>
+    </ul>
+
+    <blockquote>
+      The one-line summary: SAC is just actor-critic where "be a bit random" is part of the reward, and the algorithm learns exactly how random to be.
+    </blockquote>
+
+    <div class="post-foot">
+      <p>Spotted an error or want to talk RL? <a class="inline" href="mailto:dhruvi002.work@gmail.com">Email me</a>.</p>
+      <a href="../index.html#articles" class="post-back" style="margin:0;">More breakdowns →</a>
+    </div>
+  </article>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // render display + inline math
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      // render the inline-math spans
+      document.querySelectorAll(".inline-math").forEach(function (el) {
+        if (window.katex) {
+          try { katex.render(el.textContent, el, { throwOnError: false }); } catch (e) {}
+        }
+      });
+    });
+  </script>
+</body>
+</html>
