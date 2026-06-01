@@ -205,7 +205,7 @@ h2.section-title {
 .hero-socials svg { width: 19px; height: 19px; }
 
 /* portrait */
-.hero-portrait { position: relative; justify-self: center; }
+.hero-portrait { position: relative; justify-self: center; display: flex; flex-direction: column; align-items: flex-start; }
 .hero-portrait .frame {
   width: 280px; height: 340px;
   border-radius: 20px; overflow: hidden;
@@ -214,14 +214,14 @@ h2.section-title {
   background: var(--bg-card);
   box-shadow: var(--shadow);
 }
-.hero-portrait .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: saturate(1.02) contrast(1.02); }
+.hero-portrait .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 5%; filter: saturate(1.02) contrast(1.02); }
 .hero-portrait::after {
   content: ""; position: absolute; inset: -18px; z-index: -1; border-radius: 28px;
   background: linear-gradient(140deg, var(--accent-glow), transparent 60%);
   filter: blur(26px);
 }
 .hero-portrait .tag {
-  position: absolute; left: -22px; bottom: 26px;
+  margin-top: 14px;
   background: var(--bg-elev); border: 1px solid var(--border);
   border-radius: 11px; padding: 11px 15px;
   font-family: var(--font-mono); font-size: 0.78rem;
@@ -468,7 +468,7 @@ h2.section-title {
 @media (max-width: 480px) {
   .wrap { padding: 0 18px; }
   .hero-portrait .frame { width: 240px; height: 300px; }
-  .hero-portrait .tag { left: -6px; }
+  .hero-portrait .tag { margin-top: 12px; }
 }
 
 /* ============================================================
