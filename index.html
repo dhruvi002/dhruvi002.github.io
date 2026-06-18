@@ -50,7 +50,7 @@
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-intro">
-            <span class="hero-status"><span class="dot"></span> Open to Summer 2026 internships</span>
+            <span class="hero-status"><span class="dot"></span> Open to Fall co-op &amp; full-time roles</span>
             <h1>Hi, I'm <span class="grad">Dhruvi</span>.<br />I build systems that learn.</h1>
             <p class="role">Data Scientist <span class="sep">/</span> Machine Learning Engineer</p>
             <p class="lede">
@@ -236,6 +236,46 @@
 
         <div class="projects-grid reveal" id="projectsGrid">
 
+          <!-- MedComply RAG -->
+          <article class="project" data-tags="genai ml">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5" stroke-linecap="round"/></svg></div>
+              <div class="project-links">
+                <a href="https://github.com/dhruvi002/medical-compliance-rag" target="_blank" rel="noopener" aria-label="GitHub repo">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3>Medical Compliance RAG System</h3>
+            <p class="blurb">A compliance Q&amp;A system grounded in OSHA/HIPAA/CDC sources with numbered citations — hybrid dense (BGE) + sparse (SPLADE) retrieval fused with RRF and a cross-encoder reranker, server-side RBAC enforced inside Qdrant, an append-only audit trail, and an NLP skill-gap analyzer that scores a 100-person workforce against compliance categories. Framework-free pipeline with RAGAS + IR metrics gated in CI.</p>
+            <div class="metrics">
+              <div class="metric"><span class="v">0.81</span><span class="k">RAGAS faithfulness</span></div>
+              <div class="metric"><span class="v">0.73</span><span class="k">hit rate @5</span></div>
+              <div class="metric"><span class="v">100</span><span class="k">employee skill-gap scan</span></div>
+            </div>
+            <div class="stack"><span>Qdrant</span><span>SPLADE</span><span>BGE Reranker</span><span>RRF</span><span>Groq</span><span>RAGAS</span><span>Streamlit</span></div>
+          </article>
+
+          <!-- Market Intelligence Agent -->
+          <article class="project" data-tags="genai ml">
+            <div class="project-top">
+              <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.6 7.7 10.5 16M17.4 7.7 13.5 16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="project-links">
+                <a href="https://github.com/dhruvi002/market-intel-agent" target="_blank" rel="noopener" aria-label="GitHub repo">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3>Autonomous Market Intelligence Agent</h3>
+            <p class="blurb">A six-agent supervisor–worker system (LangGraph) that answers analyst-grade questions on public companies from live SEC filings — hybrid BM25+dense retrieval with cross-encoder reranking, NLI-based citation grounding, and a surgical self-correction loop that re-runs only failing sub-tasks. Every agent's reasoning streams live to a React Flow dashboard, and the whole stack runs on $0 free-tier infrastructure.</p>
+            <div class="metrics">
+              <div class="metric"><span class="v">+72%</span><span class="k">nDCG vs BM25 baseline</span></div>
+              <div class="metric"><span class="v">~88%</span><span class="k">coverage (327 tests)</span></div>
+              <div class="metric"><span class="v">6</span><span class="k">self-correcting agents</span></div>
+            </div>
+            <div class="stack"><span>LangGraph</span><span>Qdrant</span><span>Postgres/pgvector</span><span>FastAPI</span><span>React Flow</span><span>RAGAS</span><span>Langfuse</span></div>
+          </article>
+
           <!-- RL portfolio -->
           <article class="project" data-tags="rl ml">
             <div class="project-top">
@@ -254,26 +294,6 @@
               <div class="metric"><span class="v">50+</span><span class="k">tuned trials</span></div>
             </div>
             <div class="stack"><span>PyTorch</span><span>FinRL</span><span>Gymnasium</span><span>Ray Tune</span><span>SAC</span></div>
-          </article>
-
-          <!-- MedComply RAG -->
-          <article class="project" data-tags="genai ml">
-            <div class="project-top">
-              <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5" stroke-linecap="round"/></svg></div>
-              <div class="project-links">
-                <a href="https://github.com/dhruvi002/medical-compliance-rag" target="_blank" rel="noopener" aria-label="GitHub repo">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-                </a>
-              </div>
-            </div>
-            <h3>Medical Compliance RAG System</h3>
-            <p class="blurb">A production-quality Q&amp;A system for HIPAA/OSHA/infection-control policy — hybrid dense+sparse retrieval (BGE + SPLADE) fused with RRF, a cross-encoder reranker, server-side RBAC in Qdrant, append-only audit logging, and a RAGAS evaluation harness with weekly CI gates. Deployed on Streamlit Cloud.</p>
-            <div class="metrics">
-              <div class="metric"><span class="v">0.81</span><span class="k">RAGAS faithfulness</span></div>
-              <div class="metric"><span class="v">73%</span><span class="k">hit rate @5</span></div>
-              <div class="metric"><span class="v">99%</span><span class="k">test coverage (65 tests)</span></div>
-            </div>
-            <div class="stack"><span>Qdrant</span><span>SPLADE</span><span>BGE Reranker</span><span>Groq</span><span>Streamlit</span><span>RAGAS</span><span>GitHub Actions</span></div>
           </article>
 
           <!-- Healthcare analytics -->
@@ -418,7 +438,7 @@
       <div class="wrap">
         <div class="contact-card reveal">
           <h2>Let's build something <span class="grad">that learns</span>.</h2>
-          <p>I'm open to Summer 2026 internships and research collaborations in ML, RL, and data science. The fastest way to reach me is email.</p>
+          <p>I'm open to Fall co-op, full-time roles, and research collaborations in ML, RL, and data science. The fastest way to reach me is email.</p>
           <div class="contact-actions">
             <a href="mailto:dhruvi002.work@gmail.com" class="btn btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7" stroke-linecap="round"/></svg>
