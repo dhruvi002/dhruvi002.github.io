@@ -55,8 +55,8 @@
             <p class="role">Data Scientist <span class="sep">/</span> Machine Learning Engineer</p>
             <p class="lede">
               I turn messy, large-scale data into decisions — from credit-risk survival
-              models serving 3M+ customers to reinforcement-learning agents that trade
-              smarter. Currently obsessed with RL.
+              models serving 3M+ customers to reinforcement-learning traders and multi-agent
+              systems that retrieve, cite, and self-verify their own answers. Currently obsessed with RL.
             </p>
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary">
@@ -112,8 +112,9 @@
             </p>
             <p>
               My toolkit spans the full lifecycle — from <strong>survival analysis and gradient boosting</strong>
-              to <strong>deep RL agents</strong> and <strong>production RAG systems</strong>. I care about models
-              that are measurable, reproducible, and actually shipped.
+              to <strong>deep RL agents</strong> and <strong>multi-agent systems with production RAG and
+              self-correcting retrieval</strong>. I care about models that are measurable, reproducible, and
+              actually shipped.
             </p>
             <p>
               Outside of work, I'm a <strong>Limca Book of Records holder</strong> and an international gold
@@ -124,7 +125,6 @@
             <div class="stat"><div class="num"><span class="accent">3M+</span></div><div class="lbl">customers served by ML pipelines</div></div>
             <div class="stat"><div class="num">94<span class="accent">%</span></div><div class="lbl">pipeline latency reduced</div></div>
             <div class="stat"><div class="num"><span class="accent">1st</span></div><div class="lbl">of 900+ at DataHack 1.0</div></div>
-            <div class="stat"><div class="num">0.917<span class="accent"></span></div><div class="lbl">R² predicting clinical skill decay</div></div>
           </div>
         </div>
 
@@ -137,15 +137,27 @@
             </div>
             <div class="skill-card">
               <h4>// ML &amp; AI</h4>
-              <div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Scikit-Learn</span><span class="chip">Deep Learning</span><span class="chip">Reinforcement Learning</span><span class="chip">NLP</span><span class="chip">Computer Vision</span></div>
+              <div class="chips"><span class="chip">Scikit-Learn</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Deep Learning</span><span class="chip">Reinforcement Learning</span><span class="chip">NLP</span><span class="chip">Computer Vision</span><span class="chip">Time Series Analysis</span><span class="chip">Social Network Analysis</span><span class="chip">XGBoost</span><span class="chip">CNNs</span><span class="chip">ARIMA</span><span class="chip">FinRL</span><span class="chip">Gymnasium</span><span class="chip">Ray Tune</span><span class="chip">SAC</span><span class="chip">Beamforming / DSP</span><span class="chip">Wavelets</span></div>
             </div>
             <div class="skill-card">
               <h4>// GenAI &amp; LLMs</h4>
-              <div class="chips"><span class="chip">LangChain</span><span class="chip">LlamaIndex</span><span class="chip">RAG</span><span class="chip">LoRA Fine-tuning</span><span class="chip">Hugging Face</span><span class="chip">Vector DBs</span><span class="chip">Agentic Workflows</span></div>
+              <div class="chips"><span class="chip">Prompt Engineering</span><span class="chip">Multimodal Training</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LlamaIndex</span><span class="chip">RAG</span><span class="chip">Hybrid Retrieval &amp; Reranking</span><span class="chip">LoRA Fine-tuning</span><span class="chip">Hugging Face</span><span class="chip">Vector DBs (Pinecone, Milvus, Qdrant)</span><span class="chip">Agentic Workflows</span><span class="chip">RAGAS</span><span class="chip">Groq</span></div>
             </div>
             <div class="skill-card">
-              <h4>// Data &amp; Cloud</h4>
-              <div class="chips"><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Airflow</span><span class="chip">BigQuery</span><span class="chip">Spark</span><span class="chip">Kafka</span><span class="chip">Snowflake</span><span class="chip">MongoDB</span></div>
+              <h4>// Statistics &amp; Evaluation</h4>
+              <div class="chips"><span class="chip">Statistical Modeling</span><span class="chip">Survival Analysis (AFT)</span><span class="chip">Hypothesis Testing (ANOVA / t-tests)</span><span class="chip">Cohen's d Effect Sizes</span><span class="chip">Power Analysis</span><span class="chip">A/B Testing</span><span class="chip">Bootstrap Confidence Intervals</span><span class="chip">Ablation Studies</span><span class="chip">RAGAS / IR Metrics</span></div>
+            </div>
+            <div class="skill-card">
+              <h4>// Data Eng &amp; Cloud</h4>
+              <div class="chips"><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Airflow</span><span class="chip">Hadoop</span><span class="chip">Spark</span><span class="chip">Kafka</span><span class="chip">MongoDB</span><span class="chip">Snowflake</span><span class="chip">BigQuery</span><span class="chip">Postgres / pgvector</span><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">MinIO</span></div>
+            </div>
+            <div class="skill-card">
+              <h4>// MLOps &amp; Engineering</h4>
+              <div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions (CI)</span><span class="chip">pytest</span><span class="chip">Git</span><span class="chip">uv</span><span class="chip">Ruff / mypy</span><span class="chip">ONNX</span><span class="chip">Langfuse</span><span class="chip">ETL Pipelines</span></div>
+            </div>
+            <div class="skill-card">
+              <h4>// Data Visualization</h4>
+              <div class="chips"><span class="chip">Tableau</span><span class="chip">PowerBI</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span><span class="chip">Streamlit</span><span class="chip">React Flow</span></div>
             </div>
           </div>
         </div>
@@ -171,10 +183,15 @@
                   <span class="tl-date">Jul 2024 – Jul 2025</span>
                 </div>
                 <ul class="tl-points">
-                  <li>Automated MD-level portfolio reporting via a unified BigQuery pipeline, <b>eliminating 90+ hours</b> of manual work.</li>
-                  <li>Built a survival model that flags high-risk borrowers 3 years early — <b>86% separation</b> between safe and at-risk segments across 4 credit-bureau cohorts.</li>
-                  <li>Migrated fragmented scripts to Airflow for <b>3M+ customers</b>, cutting latency <b>94%</b> (1.5 days → 2 hours).</li>
-                  <li>Launched a GCP Pub/Sub retargeting pipeline processing <b>millions of events daily</b>.</li>
+                  <li>Eliminated <b>90+ manual hours monthly</b> by streamlining extensive credit-card KPIs — ensuring data reconciliation and enabling <b>real-time executive decision-making</b>.</li>
+                  <li>Modeled a <b>log-normal AFT survival model</b> to optimize credit sourcing, achieving a <b>C-index of 0.73</b> and <b>KS of 32</b> with <b>86% separation</b> between safe and at-risk segments across <b>4 credit-bureau cohorts</b> — mitigating risk exposure by identifying high-risk applicants earlier in the lifecycle.</li>
+                  <li>Architected a <b>26-month delinquency-prediction framework</b>, analyzing historical customer data to define high-risk cohorts and target variables for an <b>XGBoost early-warning model</b> driving proactive sourcing-stage settlements.</li>
+                  <li>Automated enterprise portfolio reporting for the bank's <b>Managing Director</b>, migrating fragmented Python scripts and Tableau dashboards into a <b>unified BigQuery pipeline</b>.</li>
+                  <li>Published a <b>cross-sell / up-sell Tableau dashboard</b> with granular, regional-level insights into the credit-card customer base — helping stakeholders target high-potential segments and earning <b>formal commendation</b> for sales-strategy visibility.</li>
+                  <li>Launched a scalable <b>GCP Pub/Sub micro-batch retargeting pipeline</b> to operationalize a new high-value acquisition strategy, leading end-to-end UAT and production release at <b>millions of events daily</b>.</li>
+                  <li>Optimized multi-channel marketing ROI via <b>MoM/QoQ incremental-impact analysis</b> across SMS, WhatsApp, and IVR campaigns — cutting spend on underperforming channels and tracking conversion cohorts over 3-month windows to validate revenue growth.</li>
+                  <li>Streamlined campaign orchestration for <b>3M+ customers</b> by migrating manual Python scripts to <b>Apache Airflow</b>, cutting monthly processing <b>94%</b> — from <b>1.5 days to 2 hours</b> — through parameterized workflows.</li>
+                  <li>Built a Tableau acquisition dashboard surfacing onboarding verification bottlenecks, enabling Product Managers to cut account-opening <b>turnaround time from 4 days to 2 hours</b>.</li>
                 </ul>
               </div>
               <div class="tl-item">
@@ -231,7 +248,6 @@
           <button class="filter" data-filter="genai">Generative AI</button>
           <button class="filter" data-filter="ml">Applied ML</button>
           <button class="filter" data-filter="signal">Signal / DSP</button>
-          <button class="filter" data-filter="vision">Computer Vision</button>
         </div>
 
         <div class="projects-grid reveal" id="projectsGrid">
@@ -337,7 +353,7 @@
           </article>
 
           <!-- Epilepsy -->
-          <article class="project" data-tags="vision ml signal">
+          <article class="project" data-tags="ml signal">
             <div class="project-top">
               <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a4 4 0 0 0-4 4c-2 0-3 1.5-3 3s1 3 3 3c0 2 1.5 4 4 4s4-2 4-4c2 0 3-1.5 3-3s-1-3-3-3a4 4 0 0 0-4-4z" stroke-linejoin="round"/><path d="M12 7v10M9 10h6" stroke-linecap="round"/></svg></div>
             </div>
