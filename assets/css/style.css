@@ -110,9 +110,8 @@ h2.section-title {
 .brand { display: flex; align-items: center; gap: 11px; font-weight: 650; letter-spacing: -0.01em; }
 .brand .mark {
   width: 34px; height: 34px; border-radius: 9px;
-  display: grid; place-items: center;
-  background: linear-gradient(140deg, var(--accent), var(--accent-2));
-  color: #07221d; font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem;
+  object-fit: cover;
+  flex: 0 0 34px; border: 1px solid var(--border); background: var(--bg-elev);
 }
 .brand .name { font-size: 1rem; }
 .brand .name span { color: var(--text-faint); font-weight: 400; }
@@ -158,7 +157,7 @@ h2.section-title {
   padding: 6px 13px; border: 1px solid var(--border); border-radius: 999px;
   background: var(--bg-soft);
 }
-.hero-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); animation: pulse 2.2s infinite; }
+.hero-status .dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); animation: pulse 2.2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 .hero h1 {
@@ -178,7 +177,9 @@ h2.section-title {
   font-weight: 550;
   margin-bottom: 18px;
 }
-.hero .role .sep { color: var(--accent); margin: 0 8px; }
+.hero-availability { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hero-availability p { color: var(--text-dim); font-size: 0.86rem; line-height: 1.45; }
+.hero .lede strong { color: var(--text); font-weight: 550; }
 .hero .lede { color: var(--text-dim); font-size: 1.05rem; max-width: 56ch; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
@@ -225,10 +226,13 @@ h2.section-title {
   background: var(--bg-elev); border: 1px solid var(--border);
   border-radius: 11px; padding: 11px 15px;
   font-family: var(--font-mono); font-size: 0.78rem;
+  width: 100%; max-width: 280px; box-sizing: border-box;
   box-shadow: var(--shadow);
 }
 .hero-portrait .tag b { color: var(--accent); }
-.hero-portrait .tag .l { color: var(--text-faint); display: block; font-size: 0.68rem; letter-spacing: 0.05em; }
+.hero-portrait .tag .l { color: var(--text-faint); display: block; font-size: 0.68rem; letter-spacing: 0.05em; margin-bottom: 5px; }
+.hero-portrait .tag .affiliation { display: block; color: var(--text-dim); line-height: 1.5; margin-top: 2px; }
+.hero-portrait .tag .current-role { display: block; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border-soft); }
 
 /* ============================================================
    MARQUEE / SKILLS STRIP
@@ -444,7 +448,7 @@ h2.section-title {
    ============================================================ */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-  .hero-portrait { order: -1; }
+  .hero-portrait { order: 0; }
   .about-grid, .cols-2 { grid-template-columns: 1fr; gap: 40px; }
   .projects-grid, .skills-grid, .about-stats { grid-template-columns: 1fr; }
   .awards-grid { grid-template-columns: 1fr; }
@@ -526,3 +530,19 @@ h2.section-title {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Expanded resume-based experience layout */
+.experience-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.work-timeline .tl-points { margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 36px; }
+.education-timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.education-timeline::before { display: none; }
+.education-timeline .tl-item { padding-bottom: 0; }
+.education-timeline .tl-item + .tl-item { margin-left: 20px; }
+.education-timeline .tl-date { white-space: normal; }
+@media (max-width: 900px) {
+  .work-timeline .tl-points, .education-timeline { grid-template-columns: 1fr; }
+  .education-timeline .tl-item + .tl-item { margin-left: 0; }
+  .education-timeline::before { display: block; }
+}
+
+@media (max-width: 480px) { .hero-portrait .tag { max-width: 240px; } }

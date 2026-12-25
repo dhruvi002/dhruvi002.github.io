@@ -6,7 +6,9 @@
   <title>Soft Actor-Critic, From Scratch — Dhruvi Shah</title>
   <meta name="description" content="An intuition-first breakdown of Soft Actor-Critic (SAC): maximum-entropy RL, the soft value functions, and automatic temperature tuning." />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/avatar.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +39,7 @@
 
     <h1>Soft Actor-Critic, From Scratch</h1>
     <p class="standfirst">
-      SAC is the algorithm I reached for when I built a trading agent that beat an equal-weight baseline by 24% on Sharpe. Here's the version of the paper I wish I'd read first — intuition before machinery, every symbol earned.
+      SAC is the algorithm I reached for when I built a portfolio-allocation agent from scratch. My updated, leakage-controlled evaluation showed how transaction costs and turnover can erase a competitive gross Sharpe — a useful lesson in testing reinforcement-learning systems. Here's the version of the paper I wish I'd read first — intuition before machinery, every symbol earned.
     </p>
 
     <p style="font-size:0.9rem;color:var(--text-faint);">
@@ -119,7 +121,7 @@
       $$ J(\alpha) = \mathbb{E}_{a_t\sim\pi}\big[\, -\alpha\,\big(\log \pi(a_t\mid s_t) + \bar{\mathcal{H}}\big) \,\big] $$
     </div>
     <p>
-      Intuitively: if the policy is <em>more</em> deterministic than the target, <span class="inline-math">\alpha</span> grows to push exploration back up; if it's too random, <span class="inline-math">\alpha</span> shrinks. You set a target entropy once and stop babysitting it — which, in my portfolio-optimization project, was the difference between a finicky agent and one I could trust across asset regimes.
+      Intuitively: if the policy is <em>more</em> deterministic than the target, <span class="inline-math">\alpha</span> grows to push exploration back up; if it's too random, <span class="inline-math">\alpha</span> shrinks. The temperature can then adapt toward the entropy target. In my portfolio-optimization project, bounded temperature updates and a Dirichlet-specific target helped reduce turnover, though cost-inclusive performance still lagged strong benchmarks.
     </p>
 
     <h2>6. The full loop</h2>
